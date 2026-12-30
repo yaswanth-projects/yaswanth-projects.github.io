@@ -135,203 +135,167 @@
 
 <!-- SSBN COLLEGE CHATBOT -->
 
-<!-- FUNNY ASTROLOGY CHATBOT -->
+
+
+<!-- BEAUTIFUL QUOTE CHATBOT -->
 <style>
 #astro-icon {
-  position: fixed;
-  right: 20px;
-  bottom: 96px;
-  width: 62px;
-  height: 62px;
-  border: 2px solid #d8b4fe;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#7c3aed,#312e81);
-  font-size: 28px;
-  cursor: pointer;
-  z-index: 9999;
-  box-shadow: 0 5px 20px #7c3aed77;
+  position:fixed;
+  right:20px;
+  bottom:96px;
+  width:62px;
+  height:62px;
+  border:2px solid #f5d0fe;
+  border-radius:50%;
+  background:linear-gradient(135deg,#9333ea,#ec4899);
+  font-size:29px;
+  cursor:pointer;
+  z-index:9999;
+  box-shadow:0 5px 22px #ec489977;
 }
 
 #astro-chat {
-  display: none;
-  position: fixed;
-  right: 20px;
-  bottom: 170px;
-  width: min(350px,calc(100vw - 30px));
-  max-height: calc(100dvh - 190px);
-  overflow-y: auto;
-  background: #171329;
-  color: white;
-  border: 1px solid #a78bfa;
-  border-radius: 17px;
-  padding: 17px;
-  z-index: 9998;
-  box-shadow: 0 8px 30px #0009;
-  font-family: Arial,sans-serif;
+  display:none;
+  position:fixed;
+  right:20px;
+  bottom:170px;
+  width:min(350px,calc(100vw - 30px));
+  background:#1b1230;
+  color:white;
+  border:1px solid #c084fc;
+  border-radius:20px;
+  padding:18px;
+  z-index:9998;
+  box-shadow:0 8px 30px #0009;
+  font-family:Arial,sans-serif;
 }
 
-#astro-chat.open { display: block; }
-
-.astro-title {
-  color: #d8b4fe;
-  font-size: 19px;
-  font-weight: bold;
-}
+#astro-chat.open {display:block;}
 
 #astro-chat input {
-  width: 100%;
-  padding: 12px;
-  margin: 12px 0;
-  background: #29213f;
-  border: 1px solid #8b5cf6;
-  color: white;
-  border-radius: 9px;
-  color-scheme: dark;
-}
-
-#astro-chat button {
-  cursor: pointer;
+  width:100%;
+  padding:13px;
+  margin:14px 0;
+  background:#302044;
+  color:white;
+  border:1px solid #c084fc;
+  border-radius:10px;
+  color-scheme:dark;
 }
 
 #astro-generate {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 9px;
-  background: #a78bfa;
-  color: #171329;
-  font-weight: bold;
+  width:100%;
+  padding:13px;
+  background:linear-gradient(90deg,#c084fc,#f472b6);
+  border:none;
+  border-radius:10px;
+  color:#20102d;
+  font-weight:bold;
+  cursor:pointer;
 }
 
 #astro-result {
-  background: #29213f;
-  border-radius: 12px;
-  padding: 13px;
-  margin-top: 14px;
-  line-height: 1.7;
-  font-size: 14px;
-  white-space: pre-wrap;
+  display:none;
+  margin-top:16px;
+  padding:16px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#4c1d95,#831843);
+  line-height:1.8;
+  text-align:center;
 }
 
 #astro-close {
-  float: right;
-  color: white;
-  background: transparent;
-  border: none;
-  font-size: 23px;
+  float:right;
+  color:white;
+  background:transparent;
+  border:none;
+  font-size:23px;
+  cursor:pointer;
 }
 </style>
 
-<button id="astro-icon" aria-label="Open funny astrology chatbot">
-  🔮
-</button>
+<button id="astro-icon" aria-label="Open quote chatbot">🔮</button>
 
 <div id="astro-chat">
   <button id="astro-close">×</button>
-  <div class="astro-title">🔮 MysticBot</div>
-  <p style="color:#c4b5fd;font-size:13px">
-    Your stars are ready to roast you! 😂
+
+  <h3 style="color:#f0abfc;margin-top:5px">
+    💖 A Little Magic
+  </h3>
+
+  <p style="color:#e9d5ff;font-size:14px">
+    Your birthday is special. Let's find a little message for your heart! ✨
   </p>
 
-  <label for="astro-dob">🎂 Enter your date of birth</label>
+  <label for="astro-dob">🎂 When is your birthday?</label>
   <input type="date" id="astro-dob">
 
   <button id="astro-generate">
-    ✨ Reveal My Funny Horoscope
+    💌 Reveal My Special Quote
   </button>
 
-  <div id="astro-result">
-    Your cosmic entertainment starts here! 🌙
-  </div>
+  <div id="astro-result"></div>
 </div>
 
 <script>
-(function() {
-  const icon = document.getElementById("astro-icon");
-  const chat = document.getElementById("astro-chat");
-  const close = document.getElementById("astro-close");
-  const dob = document.getElementById("astro-dob");
-  const result = document.getElementById("astro-result");
+(function(){
+  const icon=document.getElementById("astro-icon");
+  const chat=document.getElementById("astro-chat");
+  const close=document.getElementById("astro-close");
+  const dob=document.getElementById("astro-dob");
+  const result=document.getElementById("astro-result");
 
-  icon.onclick = () => chat.classList.toggle("open");
-  close.onclick = () => chat.classList.remove("open");
+  icon.onclick=()=>chat.classList.toggle("open");
+  close.onclick=()=>chat.classList.remove("open");
 
-  const signs = [
-    ["Capricorn", "Jan 20", "Your ambition is huge, but your bed is your biggest competitor. 😂"],
-    ["Aquarius", "Feb 19", "Your ideas are from the future. Your homework is from last month. 👽"],
-    ["Pisces", "Mar 20", "You live in a dream world. Even your alarm clock has given up. 🐟"],
-    ["Aries", "Apr 20", "You have unlimited energy until someone asks you to study. 🔥"],
-    ["Taurus", "May 21", "Your love for food is stronger than your Wi-Fi connection. 🍕"],
-    ["Gemini", "Jun 21", "Two personalities, one phone, zero battery. 📱"],
-    ["Cancer", "Jul 23", "You are emotional. Even your phone's low-battery warning hurts. 🥹"],
-    ["Leo", "Aug 23", "Born to be a celebrity, currently famous in your family WhatsApp group. 👑"],
-    ["Virgo", "Sep 23", "You plan everything perfectly, except waking up on time. 📋"],
-    ["Libra", "Oct 23", "You cannot choose between two options, even when choosing dinner. ⚖️"],
-    ["Scorpio", "Nov 22", "Your mysterious attitude is impressive. Even Google cannot understand you. 🦂"],
-    ["Sagittarius", "Dec 22", "Your adventurous spirit is strong. Your bank balance says stay home. 🏹"]
+  const quotes=[
+    "You are someone's favourite reason to smile. Never underestimate your beautiful presence. 😊❤️",
+    "Even the smallest smile from you can brighten a world you may never know. 🌸✨",
+    "You don't need a perfect life to have a beautiful heart. Just keep being you. 🥹💖",
+    "Some stars shine in the sky, but some beautiful souls shine right here on Earth. That's you! 🌟",
+    "One day, you'll look back and smile at how beautifully everything came together. Trust your journey. 🦋❤️",
+    "Your smile is a little piece of sunshine. Don't ever let the world take it away. ☀️😊",
+    "You are not behind in life. Your story is unfolding at its own beautiful pace. 🌷",
+    "If nobody told you today, you matter, you are special, and the world is better with your smile. 🫶",
+    "Be proud of yourself. Even on difficult days, you are still growing into someone wonderful. 🌱💗",
+    "Your heart is a beautiful place. Never change its kindness just because the world feels cold. 🥰",
+    "Some people make memories. Some people become memories. Keep being the kind of soul people remember with a smile. 💞",
+    "A beautiful future begins with believing that you deserve beautiful things. 🌈✨"
   ];
 
-  const jokes = [
-    "❤️ Love: Someone might like you. Unfortunately, they might be waiting for you to text first.",
-    "💼 Career: Great success is coming. First, please complete your pending work.",
-    "👯 Friendship: Your best friend is probably stealing your snacks.",
-    "📚 Studies: Your brain is powerful. Please remind it about exams.",
-    "💰 Money: Your wallet needs motivation more than your dreams."
-  ];
-
-  const colors = ["Purple", "Blue", "Black", "Golden", "Green", "Pink"];
-  const numbers = [3, 7, 9, 11, 21, 27, 42];
-
-  document.getElementById("astro-generate").onclick = function() {
-    if (!dob.value) {
-      result.textContent = "🎂 First enter your date of birth, superstar!";
+  document.getElementById("astro-generate").onclick=function(){
+    if(!dob.value){
+      result.style.display="block";
+      result.textContent="🎂 First tell me your birthday! A little magic is waiting for you. 💕";
       return;
     }
 
-    const birth = new Date(dob.value + "T12:00:00");
-    const now = new Date();
+    const birth=new Date(dob.value+"T12:00:00");
+    const today=new Date();
 
-    if (isNaN(birth.getTime()) || birth > now) {
-      result.textContent = "🤔 Future birthdays are not accepted. Enter a valid date!";
+    if(isNaN(birth.getTime()) || birth>today){
+      result.style.display="block";
+      result.textContent="Oops! 😅 Please enter a valid birthday.";
       return;
     }
 
-    const day = birth.getDate();
-    const month = birth.getMonth();
+    // Same birthday always receives the same quote.
+    const dateKey=dob.value.replaceAll("-","");
+    const number=Number(dateKey);
+    const index=number%quotes.length;
 
-    let index;
-
-    if ((month === 11 && day >= 22) || (month === 0 && day <= 19)) index = 0;
-    else if ((month === 0 && day >= 20) || (month === 1 && day <= 18)) index = 1;
-    else if ((month === 1 && day >= 19) || (month === 2 && day <= 20)) index = 2;
-    else if ((month === 2 && day >= 21) || (month === 3 && day <= 19)) index = 3;
-    else if ((month === 3 && day >= 20) || (month === 4 && day <= 20)) index = 4;
-    else if ((month === 4 && day >= 21) || (month === 5 && day <= 20)) index = 5;
-    else if ((month === 5 && day >= 21) || (month === 6 && day <= 22)) index = 6;
-    else if ((month === 6 && day >= 23) || (month === 7 && day <= 22)) index = 7;
-    else if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) index = 8;
-    else if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) index = 9;
-    else if ((month === 9 && day >= 23) || (month === 10 && day <= 21)) index = 10;
-    else index = 11;
-
-    const sign = signs[index];
-
-    const random = arr => arr[Math.floor(Math.random() * arr.length)];
-
-    result.textContent =
-      "🌟 YOUR COSMIC REPORT 🌟\n\n" +
-      "♈ Zodiac: " + sign[0] + "\n\n" +
-      "😂 Your personality:\n" + sign[2] + "\n\n" +
-      random(jokes) + "\n\n" +
-      "🍀 Lucky number: " + random(numbers) +
-      "\n🎨 Lucky colour: " + random(colors) +
-      "\n\n🔮 Remember: This is just for fun, not a real prediction!";
+    result.style.display="block";
+    result.innerHTML=
+      '<div style="font-size:30px">💖✨🌸</div>'+
+      '<h3 style="color:#fbcfe8">A Message For Your Heart</h3>'+
+      '<p style="font-size:16px;color:white">“'+
+      quotes[index]+'”</p>'+
+      '<p style="color:#fbcfe8;font-weight:bold">'+
+      'Keep smiling, beautiful soul! 🥰</p>';
   };
 })();
 </script>
-<!-- END FUNNY ASTROLOGY CHATBOT -->
-
-
+<!-- END BEAUTIFUL QUOTE CHATBOT -->
 
 
 
