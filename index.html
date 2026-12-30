@@ -131,3 +131,307 @@
   <footer>© 2026 Yaswanth Reddy · Personal Portfolio</footer>
 </body>
 </html>
+
+
+<!-- SSBN COLLEGE CHATBOT -->
+<style>
+#ssbn-chat-icon {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  width: 62px;
+  height: 62px;
+  border: none;
+  border-radius: 50%;
+  background: #7dd3fc;
+  color: #0b1020;
+  font-size: 27px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 5px 22px #0008;
+}
+#ssbn-chat-icon:hover { transform: scale(1.07); }
+
+#ssbn-chat {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 96px;
+  width: min(360px, calc(100vw - 30px));
+  height: 490px;
+  max-height: calc(100dvh - 120px);
+  background: #101a30;
+  border: 1px solid #34415e;
+  border-radius: 17px;
+  overflow: hidden;
+  z-index: 9998;
+  box-shadow: 0 8px 35px #0009;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+#ssbn-chat.open { display: flex; }
+
+.ssbn-head {
+  background: #172c48;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ssbn-head strong { color: #7dd3fc; }
+.ssbn-head small { display: block; color: #b5bfd6; margin-top: 4px; }
+#ssbn-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+#ssbn-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+}
+.ssbn-msg {
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 90%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ssbn-bot {
+  background: #1d2d49;
+  color: #edf2ff;
+}
+.ssbn-user {
+  background: #075985;
+  color: white;
+  margin-left: auto;
+}
+.ssbn-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+.ssbn-quick button {
+  border: 1px solid #7dd3fc;
+  color: #7dd3fc;
+  background: transparent;
+  padding: 7px 10px;
+  border-radius: 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ssbn-input {
+  display: flex;
+  gap: 7px;
+  padding: 12px;
+  border-top: 1px solid #29324b;
+}
+#ssbn-question {
+  flex: 1;
+  min-width: 0;
+  background: #1d2d49;
+  border: 1px solid #34415e;
+  border-radius: 9px;
+  padding: 11px;
+  color: white;
+  outline: none;
+}
+#ssbn-send {
+  border: none;
+  background: #7dd3fc;
+  color: #0b1020;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+
+<button id="ssbn-chat-icon" aria-label="Open SSBN College chatbot">
+  💬
+</button>
+
+<div id="ssbn-chat" role="dialog" aria-label="SSBN College Assistant">
+  <div class="ssbn-head">
+    <div>
+      <strong>🎓 SSBN College Assistant</strong>
+      <small>● Online · How can I help?</small>
+    </div>
+    <button id="ssbn-close" aria-label="Close chatbot">×</button>
+  </div>
+
+  <div id="ssbn-messages" aria-live="polite"></div>
+
+  <div class="ssbn-quick">
+    <button data-question="About college">About College</button>
+    <button data-question="Courses">Courses</button>
+    <button data-question="Departments">Departments</button>
+    <button data-question="Admissions">Admissions</button>
+    <button data-question="Contact">Contact</button>
+  </div>
+
+  <div class="ssbn-input">
+    <input id="ssbn-question" type="text"
+      placeholder="Ask about SSBN College..."
+      autocomplete="off">
+    <button id="ssbn-send">Send</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const icon = document.getElementById("ssbn-chat-icon");
+  const chat = document.getElementById("ssbn-chat");
+  const close = document.getElementById("ssbn-close");
+  const messages = document.getElementById("ssbn-messages");
+  const input = document.getElementById("ssbn-question");
+  const send = document.getElementById("ssbn-send");
+
+  let welcomed = false;
+
+  function addMessage(text, type) {
+    const div = document.createElement("div");
+    div.className = "ssbn-msg " +
+      (type === "user" ? "ssbn-user" : "ssbn-bot");
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  icon.addEventListener("click", function () {
+    chat.classList.add("open");
+
+    if (!welcomed) {
+      addMessage(
+        "👋 Welcome to SSBN College!\n\nI'm your SSBN College Assistant. How can I help you?",
+        "bot"
+      );
+      welcomed = true;
+    }
+
+    input.focus();
+  });
+
+  close.addEventListener("click", function () {
+    chat.classList.remove("open");
+  });
+
+  // COLLEGE KNOWLEDGE BASE
+  const knowledge = [
+    {
+      keywords: ["about college", "about ssbn", "history", "established", "college"],
+      answer: "Sri Sai Baba National Degree College (SSBN), Anantapur, is an autonomous co-educational institution established in October 1981 under the Anantapur District National Education Trust.\n\nThe college aims to provide quality higher education at affordable fees."
+    },
+    {
+      keywords: ["where", "location", "address", "located", "map"],
+      answer: "📍 Sri Sai Baba National Degree College\nOpp. ZP Office, Government Hospital Road,\nAnantapur - 515001,\nAndhra Pradesh."
+    },
+    {
+      keywords: ["department", "departments", "branches", "faculty"],
+      answer: "SSBN College has departments across these academic areas:\n\n1. Life Sciences: Botany, Zoology, Microbiology, Biotechnology, Food Technology.\n\n2. Physical Sciences: Physics, Chemistry, Mathematics, Statistics.\n\n3. Arts & Commerce: History, Political Science, Economics, Commerce, Management Studies.\n\n4. Languages: English, Hindi, Sanskrit, Telugu.\n\n5. Science & Technology: Computer Science, Electronics, Industrial Electronics.\n\n6. Physical Education and Library."
+    },
+    {
+      keywords: ["courses", "course", "degree", "ug", "undergraduate", "bsc", "b.a", "bcom", "bba"],
+      answer: "🎓 Published undergraduate programmes include:\n\n• B.A.\n• B.Com.\n• B.Com. (Computer Applications)\n• BBA\n• B.Sc.\n\nB.Sc. subject combinations listed in the college's published curriculum include Mathematics, Physics, Chemistry; Mathematics, Physics, Computer Science; Mathematics, Electronics, Computer Science; and other combinations.\n\nCourse availability can change. Please check the latest college admission notice."
+    },
+    {
+      keywords: ["electronics", "computer science", "bsc electronics", "mec", "mpcs"],
+      answer: "The college has Electronics and Computer Science departments.\n\nPublished B.Sc. combinations include:\n• Mathematics, Electronics & Computer Science\n• Mathematics, Physics & Computer Science\n• Mathematics, Industrial Electronics & Computer Science.\n\nContact the college for current seat availability and subject combinations."
+    },
+    {
+      keywords: ["student strength", "students", "strength", "student count", "total students"],
+      answer: "The current verified student strength is not available in my information.\n\nAn older NAAC report recorded 2,810 students. This is a historical figure, not the current enrolment. Please contact the college office for updated figures."
+    },
+    {
+      keywords: ["admission", "admissions", "join", "eligibility", "apply"],
+      answer: "SSBN College admissions are conducted according to Andhra Pradesh admission rules. The college's published information mentions OAMDC admissions.\n\nFor current admission dates, eligibility, available courses and fees, please contact the college office or visit its official website."
+    },
+    {
+      keywords: ["fee", "fees", "fee structure", "scholarship", "scholarships"],
+      answer: "SSBN College provides information about fee structures and scholarships through its academic section.\n\nFees and scholarship eligibility vary by course and category. Please check the latest official notification."
+    },
+    {
+      keywords: ["exam", "exams", "semester", "results", "internal", "timetable"],
+      answer: "SSBN is an autonomous college with semester-based academic and examination processes.\n\nFor examination timetables, hall tickets, internal marks and results, contact the Student Evaluation Division or check official college notices."
+    },
+    {
+      keywords: ["facilities", "library", "lab", "laboratory", "sports", "canteen", "infrastructure"],
+      answer: "🏫 College facilities mentioned in official college information include:\n\n• Library\n• Science and computer laboratories\n• Classrooms and digital classrooms\n• Seminar halls\n• Auditorium\n• Sports facilities\n• Canteen\n• Drinking water and parking."
+    },
+    {
+      keywords: ["nss", "ncc", "activities", "events", "clubs"],
+      answer: "The college website mentions NSS services, NCC-related information, SAGE and English Club activities, seminars and other student activities."
+    },
+    {
+      keywords: ["contact", "phone", "mobile", "email", "principal"],
+      answer: "📞 SSBN College Contact Details\n\nOffice: 08554-244585\nEmail: prinsssbn@gmail.com\nAlternative email: ssbnadc@gmail.com\n\nAddress: Opp. ZP Office, Government Hospital Road, Anantapur - 515001."
+    },
+    {
+      keywords: ["website", "official website", "link"],
+      answer: "🌐 Official SSBN College Website:\nhttps://www.ssbnc.in/\n\nYou can find academics, departments, admissions, facilities and college announcements there."
+    }
+  ];
+
+  function getAnswer(question) {
+    const q = question.toLowerCase()
+      .replace(/[^\w\s.-]/g, " ");
+
+    let bestAnswer = "";
+    let bestScore = 0;
+
+    knowledge.forEach(item => {
+      let score = 0;
+
+      item.keywords.forEach(keyword => {
+        if (q.includes(keyword.toLowerCase())) {
+          score += keyword.includes(" ") ? 3 : 1;
+        }
+      });
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestAnswer = item.answer;
+      }
+    });
+
+    if (bestScore === 0) {
+      return "Sorry, I don't have that information right now. 😕\n\nPlease try asking about courses, departments, admissions, fees, exams or college facilities.\n\nFor further assistance, contact the college office: 08554-244585.";
+    }
+
+    return bestAnswer;
+  }
+
+  function ask(question) {
+    question = question.trim();
+    if (!question) return;
+
+    addMessage(question, "user");
+    input.value = "";
+
+    setTimeout(function () {
+      addMessage(getAnswer(question), "bot");
+    }, 350);
+  }
+
+  send.addEventListener("click", () => ask(input.value));
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") ask(input.value);
+  });
+
+  document.querySelectorAll(".ssbn-quick button")
+    .forEach(button => {
+      button.addEventListener("click", function () {
+        ask(button.dataset.question);
+      });
+    });
+})();
+</script>
+<!-- END SSBN CHATBOT -->
+
