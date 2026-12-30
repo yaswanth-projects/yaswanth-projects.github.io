@@ -76,6 +76,75 @@
     </section>
 
     <section id="about">
+
+
+<style>
+#myGallery {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 15px;
+  text-align: center;
+}
+#myGallery h2 {
+  color: #00d9ff;
+  margin-bottom: 15px;
+}
+#myGallery .slide {
+  display: none;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+#myGallery .slide.active {
+  display: block;
+}
+#myGallery button {
+  margin: 12px 8px;
+  padding: 9px 18px;
+  border: 1px solid #00d9ff;
+  border-radius: 20px;
+  background: #10243a;
+  color: white;
+}
+</style>
+
+<div id="myGallery">
+  <h2>My Memories 📸</h2>
+
+  <img class="slide active" src="images/IMG-20241026-WA0006.jpg" alt="Photo 1">
+  <img class="slide" src="images/IMG-20241026-WA0007.jpg" alt="Photo 2">
+  <img class="slide" src="images/IMG-20261119-WA0023.jpg" alt="Photo 3">
+  <img class="slide" src="images/IMG-20261119-WA0024.jpg" alt="Photo 4">
+  <img class="slide" src="images/IMG_20261119_104553.jpg" alt="Photo 5">
+  <img class="slide" src="images/IMG_20261119_104635.jpg" alt="Photo 6">
+  <img class="slide" src="images/IMG_20261119_104853.jpg" alt="Photo 7">
+
+  <button type="button" onclick="moveSlide(-1)">❮ Previous</button>
+  <button type="button" onclick="moveSlide(1)">Next ❯</button>
+</div>
+
+<script>
+let currentPhoto = 0;
+const galleryPhotos = document.querySelectorAll("#myGallery .slide");
+
+function showSlide(index) {
+  galleryPhotos[currentPhoto].classList.remove("active");
+  currentPhoto = (index + galleryPhotos.length) % galleryPhotos.length;
+  galleryPhotos[currentPhoto].classList.add("active");
+}
+
+function moveSlide(direction) {
+  showSlide(currentPhoto + direction);
+}
+
+setInterval(() => {
+  showSlide(currentPhoto + 1);
+}, 3000);
+</script>
+
+
+
       <img class="active"
 src="images/photo1.jpg" alt="My photo">
 
